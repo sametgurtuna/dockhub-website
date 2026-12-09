@@ -16,6 +16,9 @@ const notch =
 const edge =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M17.5 8.5v7"/></svg>';
 
+const timer =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5M12 3v3.5"/></svg>';
+
 const features = [
   {
     icon: notch,
@@ -31,6 +34,11 @@ const features = [
     icon: mixer,
     title: 'Per-app volume mixer',
     text: 'One button on the indicator lists every app that makes sound, with its icon, a slider, mute and a live level. The ones playing right now come first, and the audio output is one click away.',
+  },
+  {
+    icon: timer,
+    title: 'Timers, alarms and battery',
+    text: 'A running focus timer, countdown or stopwatch stays in the notch with its time. Alarms and reminders show there with Dismiss and Snooze, and the notch tells you when the laptop battery runs low or battery saver turns on.',
   },
   {
     icon: usb,
@@ -52,14 +60,14 @@ const apps = [
 ];
 ---
 
-<section class="section" id="beta">
+<section class="section" id="v11">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="pill-beta"><i></i>Public beta · {site.beta.label}</span>
+      <span class="pill-v11"><i></i>New in DockHub {site.version}</span>
       <h2 class="section-title">Now playing, right at the top.</h2>
       <p class="section-lead">
-        DockHub 1.1 brings a media notch, a volume and brightness indicator with a per-app mixer, and notices for the devices you
-        plug in. It is in public beta on Windows: try it and tell us how it feels.
+        DockHub 1.1 brings a media notch with live timers and alarms, a volume and brightness indicator with a per-app mixer, and
+        notices for your devices and battery. Turn them on in Settings&nbsp;›&nbsp;Appearance.
       </p>
     </div>
 
@@ -159,18 +167,18 @@ const apps = [
         </ul>
 
         <div class="b-cta reveal">
-          <a class="btn btn-primary" href={site.beta.winUrl}>
+          <a class="btn btn-primary" href={site.downloadWinUrl}>
             <span class="btn-ic" set:html={icons.windows} />
-            <span>Try the beta</span>
+            <span>Download {site.version}</span>
           </a>
-          <a class="btn btn-quiet" href={site.beta.winArmUrl}>ARM64</a>
-          <a class="btn btn-quiet" href={site.beta.releaseUrl} target="_blank" rel="noopener">
+          <a class="btn btn-quiet" href={site.downloadWinArmUrl}>ARM64</a>
+          <a class="btn btn-quiet" href={site.releaseUrl} target="_blank" rel="noopener">
             Release notes<span class="btn-ic" set:html={icons.arrowRight} />
           </a>
         </div>
         <p class="fine b-fine reveal">
-          A preview build for Windows 10 and 11. The in-app updater does not offer it, and it moves on to the final 1.1 when that
-          ships. Your settings are shared with the stable version. Turn the notch and the indicator on in Settings › Appearance.
+          For Windows 10 and 11. Already using DockHub? Update from Settings › About; your settings are kept. The notch and the
+          indicator are off by default, and not in the Mac version yet.
         </p>
       </div>
     </div>
@@ -302,7 +310,7 @@ const apps = [
 </script>
 
 <style>
-  .pill-beta {
+  .pill-v11 {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -311,16 +319,16 @@ const apps = [
     border-radius: 99px;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #ffc76b;
-    background: rgb(255 159 10 / 0.1);
-    box-shadow: inset 0 0 0 1px rgb(255 159 10 / 0.3);
+    color: var(--accent);
+    background: rgb(76 194 255 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(76 194 255 / 0.3);
   }
-  .pill-beta i {
+  .pill-v11 i {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: currentColor;
-    box-shadow: 0 0 0 3px rgb(255 159 10 / 0.18);
+    box-shadow: 0 0 0 3px rgb(76 194 255 / 0.18);
   }
 
   .beta {

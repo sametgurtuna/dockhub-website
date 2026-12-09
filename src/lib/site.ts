@@ -1,6 +1,5 @@
 const repo = 'https://github.com/sametgurtuna/DockHub';
-const stable = '1.0.2';
-const beta = '1.1.0-beta.7';
+const stable = '1.1.0';
 
 export const site = {
   name: 'DockHub',
@@ -14,11 +13,4 @@ export const site = {
   issuesUrl: `${repo}/issues`,
   sdkUrl: `${repo}/blob/master/docs/widget-sdk.md`,
   readmeUrl: `${repo}#readme`,
-  beta: {
-    version: beta,
-    label: '1.1 beta 7',
-    winUrl: `${repo}/releases/download/v${beta}/DockHub-Setup-${beta}-x64.exe`,
-    winArmUrl: `${repo}/releases/download/v${beta}/DockHub-Setup-${beta}-arm64.exe`,
-    releaseUrl: `${repo}/releases/tag/v${beta}`,
-  },
 };
