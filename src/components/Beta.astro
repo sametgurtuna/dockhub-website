@@ -1,0 +1,977 @@
+---
+import { icons } from '../lib/icons';
+import { appIcons } from '../lib/apps';
+import { site } from '../lib/site';
+
+const shuffle =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h3.2c2 0 3.2 1 4.3 2.8l2 3.4c1.1 1.8 2.3 2.8 4.3 2.8h3.2"/><path d="M3.5 17h3.2c1.5 0 2.5-.6 3.4-1.7M14 8.7c.9-1.1 1.9-1.7 3.3-1.7h3.2"/><path d="M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/></svg>';
+const repeat =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11V9.5a3 3 0 0 1 3-3h12"/><path d="M17 4l2.5 2.5L17 9"/><path d="M19.5 13v1.5a3 3 0 0 1-3 3h-12"/><path d="M7 20l-2.5-2.5L7 15"/></svg>';
+const mixer =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2.2" fill="currentColor"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/><circle cx="18" cy="16" r="2.2" fill="currentColor"/></svg>';
+const usb =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="9" width="9" height="11.5" rx="2"/><path d="M9.5 9V3.5h5V9M11 6h.01M13 6h.01"/></svg>';
+const notch =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8.5 4v1.5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V4"/></svg>';
+const edge =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M17.5 8.5v7"/></svg>';
+
+const features = [
+  {
+    icon: notch,
+    title: 'Media notch',
+    text: 'A black pill at the top of the screen shows what plays in Spotify, your browser, Media Player and any other player Windows knows about. Point at it for the song, click it for the cover, a progress bar you can drag, and the controls. It takes its colors from the album cover.',
+  },
+  {
+    icon: edge,
+    title: 'Volume and brightness indicator',
+    text: 'A tall pill slides out of the right edge when the volume, the brightness or the microphone changes. Scroll or drag on it to adjust. It can also keep the Windows volume indicator away.',
+  },
+  {
+    icon: mixer,
+    title: 'Per-app volume mixer',
+    text: 'One button on the indicator lists every app that makes sound, with its icon, a slider, mute and a live level. The ones playing right now come first, and the audio output is one click away.',
+  },
+  {
+    icon: usb,
+    title: 'Device notices',
+    text: 'Plug in a phone or a USB stick, connect your headphones or put your mouse on its cable, and the notch tells you, with the battery level of gear that reports one.',
+  },
+  {
+    icon: icons.wifi,
+    title: 'Tray icons that act like Windows',
+    text: 'The network, volume and battery icons open quick settings, and the clock opens the notification center, just like the real taskbar.',
+  },
+];
+
+const apps = [
+  { icon: appIcons.music, name: 'Media Player', vol: 78, level: 0.9, speed: 1.1 },
+  { icon: appIcons.browser, name: 'Browser', vol: 54, level: 0.55, speed: 0.8 },
+  { icon: appIcons.terminal, name: 'Terminal', vol: 100, level: 0, speed: 1 },
+  { icon: appIcons.settings, name: 'System sounds', vol: 40, level: 0, speed: 1 },
+];
+---
+
+<section class="section" id="beta">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pill-beta"><i></i>Public beta · {site.beta.label}</span>
+      <h2 class="section-title">Now playing, right at the top.</h2>
+      <p class="section-lead">
+        DockHub 1.1 brings a media notch, a volume and brightness indicator with a per-app mixer, and notices for the devices you
+        plug in. It is in public beta on Windows: try it and tell us how it feels.
+      </p>
+    </div>
+
+    <div class="beta">
+      <div class="b-stage reveal" data-beta aria-label="Preview of the media notch and the volume indicator">
+        <div class="b-wall" aria-hidden="true"></div>
+
+        <div class="nt" data-notch tabindex="0" role="button" aria-label="Media notch: point at it or press Enter to open">
+          <div class="nt-compact" aria-hidden="true">
+            <span class="nt-art"></span>
+            <span class="nt-ctitle">Clair de Lune</span>
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="nt-full">
+            <div class="nt-row">
+              <span class="nt-cover"></span>
+              <span class="nt-meta">
+                <b>Clair de Lune</b>
+                <small>Claude Debussy</small>
+                <small class="nt-app">Media Player</small>
+              </span>
+              <span class="bars bars-lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="nt-prog" aria-hidden="true">
+              <span data-elapsed>1:24</span>
+              <span class="nt-track"><i data-progress></i></span>
+              <span data-left>-3:38</span>
+            </div>
+            <div class="nt-ctl">
+              <button type="button" class="nt-b nt-b-dim" tabindex="-1" aria-label="Shuffle" set:html={shuffle} />
+              <button type="button" class="nt-b" tabindex="-1" aria-label="Previous" set:html={icons.prev} />
+              <button type="button" class="nt-b nt-play" tabindex="-1" aria-label="Play or pause" data-play>
+                <span class="ic-pause" set:html={icons.pause} />
+                <span class="ic-play" set:html={icons.play} />
+              </button>
+              <button type="button" class="nt-b" tabindex="-1" aria-label="Next" set:html={icons.next} />
+              <button type="button" class="nt-b nt-b-on" tabindex="-1" aria-label="Repeat" set:html={repeat} />
+            </div>
+            <div class="nt-vol" aria-hidden="true">
+              <span set:html={icons.volume} />
+              <span class="nt-vtrack"><i></i></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice" data-notice aria-hidden="true">
+          <span class="notice-ic" set:html={usb} />
+          <span><b>Phone connected</b><small>Charging · 64%</small></span>
+        </div>
+
+        <div class="sd" data-side>
+          <div class="sd-mixer" aria-hidden="true" data-mixer>
+            <div class="mx-head">
+              <b>Volume mixer</b>
+              <span class="mx-chip"><span set:html={icons.volume} />Speakers<span set:html={icons.chevronDown} /></span>
+            </div>
+            {
+              apps.map((a) => (
+                <div class="mx-row" style={`--vol:${a.vol}%;--lvl:${a.level};--spd:${a.speed}s`}>
+                  <span class="mx-ic" set:html={a.icon} />
+                  <span class="mx-mid">
+                    <span class="mx-name">{a.name}</span>
+                    <span class="mx-track">
+                      <i class="mx-fill"></i>
+                      {a.level > 0 && <i class="mx-live"></i>}
+                    </span>
+                  </span>
+                  <span class="mx-pct">{a.vol}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="sd-col">
+            <button type="button" class="sd-btn" data-mixer-btn aria-expanded="false" aria-label="Open the volume mixer">
+              <span set:html={icons.chevronLeft} />
+            </button>
+            <span class="sd-track" aria-hidden="true"><i></i></span>
+            <span class="sd-ic" aria-hidden="true" set:html={icons.volume} />
+            <span class="sd-pct" aria-hidden="true">62</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-side">
+        <ul class="b-list">
+          {
+            features.map((f) => (
+              <li class="reveal">
+                <span class="b-ic" set:html={f.icon} />
+                <span>
+                  <b>{f.title}</b>
+                  <span>{f.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="b-cta reveal">
+          <a class="btn btn-primary" href={site.beta.winUrl}>
+            <span class="btn-ic" set:html={icons.windows} />
+            <span>Try the beta</span>
+          </a>
+          <a class="btn btn-quiet" href={site.beta.winArmUrl}>ARM64</a>
+          <a class="btn btn-quiet" href={site.beta.releaseUrl} target="_blank" rel="noopener">
+            Release notes<span class="btn-ic" set:html={icons.arrowRight} />
+          </a>
+        </div>
+        <p class="fine b-fine reveal">
+          A preview build for Windows 10 and 11. The in-app updater does not offer it, and it moves on to the final 1.1 when that
+          ships. Your settings are shared with the stable version. Turn the notch and the indicator on in Settings › Appearance.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-beta]');
+  if (stage) {
+    const notch = stage.querySelector<HTMLElement>('[data-notch]')!;
+    const side = stage.querySelector<HTMLElement>('[data-side]')!;
+    const mixerBtn = stage.querySelector<HTMLButtonElement>('[data-mixer-btn]')!;
+    const notice = stage.querySelector<HTMLElement>('[data-notice]')!;
+    const playBtn = stage.querySelector<HTMLButtonElement>('[data-play]')!;
+    const progress = stage.querySelector<HTMLElement>('[data-progress]')!;
+    const elapsedEl = stage.querySelector<HTMLElement>('[data-elapsed]')!;
+    const leftEl = stage.querySelector<HTMLElement>('[data-left]')!;
+
+    const length = 302;
+    let elapsed = 84;
+    let playing = true;
+    let hovered = false;
+    let pinned = false;
+    let closeTimer = 0;
+    let busy = 0;
+
+    const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const draw = () => {
+      progress.style.transform = `scaleX(${elapsed / length})`;
+      elapsedEl.textContent = fmt(elapsed);
+      leftEl.textContent = `-${fmt(length - elapsed)}`;
+    };
+
+    const setOpen = (open: boolean) => notch.classList.toggle('is-open', open);
+    const scheduleClose = (ms: number) => {
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        if (!hovered && !pinned) setOpen(false);
+      }, ms);
+    };
+
+    notch.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovered = true;
+      clearTimeout(closeTimer);
+      setOpen(true);
+    });
+    notch.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovered = false;
+      scheduleClose(450);
+    });
+    notch.addEventListener('click', (e) => {
+      const play = (e.target as HTMLElement).closest('[data-play]');
+      if (play) {
+        playing = !playing;
+        stage.classList.toggle('is-paused', !playing);
+        return;
+      }
+      if (!notch.classList.contains('is-open')) {
+        pinned = true;
+        setOpen(true);
+      } else if (!hovered) {
+        pinned = false;
+        setOpen(false);
+      }
+    });
+    notch.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      pinned = !notch.classList.contains('is-open');
+      setOpen(pinned);
+    });
+    notch.addEventListener('blur', () => {
+      pinned = false;
+      if (!hovered) scheduleClose(250);
+    });
+
+    mixerBtn.addEventListener('click', () => {
+      const open = !side.classList.contains('is-mixer');
+      side.classList.toggle('is-mixer', open);
+      mixerBtn.setAttribute('aria-expanded', String(open));
+      mixerBtn.setAttribute('aria-label', open ? 'Close the volume mixer' : 'Open the volume mixer');
+    });
+
+    // A short tour the first time the stage comes into view: the notch opens, a device notice drops in,
+    // and the indicator slides out of the edge. It stops as soon as the visitor takes over.
+    const tour = () => {
+      const steps: [number, () => void][] = [
+        [600, () => side.classList.add('is-out')],
+        [1500, () => !hovered && setOpen(true)],
+        [4200, () => scheduleClose(0)],
+        [5000, () => notice.classList.add('is-on')],
+        [7600, () => notice.classList.remove('is-on')],
+      ];
+      for (const [ms, fn] of steps) window.setTimeout(fn, ms);
+    };
+
+    const reduced =
+      matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('static');
+    if (reduced) side.classList.add('is-out');
+
+    let toured = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!toured && !reduced) {
+            toured = true;
+            tour();
+          }
+          if (!busy) {
+            busy = window.setInterval(() => {
+              if (!playing) return;
+              elapsed = (elapsed + 1) % length;
+              draw();
+            }, 1000);
+          }
+        } else if (busy) {
+          clearInterval(busy);
+          busy = 0;
+        }
+        stage.classList.toggle('is-away', !entry.isIntersecting);
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(stage);
+    draw();
+  }
+</script>
+
+<style>
+  .pill-beta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 99px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffc76b;
+    background: rgb(255 159 10 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(255 159 10 / 0.3);
+  }
+  .pill-beta i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgb(255 159 10 / 0.18);
+  }
+
+  .beta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+
+  /* ---------- stage ---------- */
+  .b-stage {
+    --spring: cubic-bezier(0.32, 1.32, 0.42, 1);
+    --spring-soft: cubic-bezier(0.25, 1.12, 0.4, 1);
+    --tint: #1d1426;
+    --hi: #f0a46b;
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: var(--shadow-stage), inset 0 0 0 1px var(--line);
+    font-family: var(--font-ui);
+    color: #fff;
+  }
+  .b-wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(70% 60% at 18% 100%, rgb(242 92 84 / 0.38), transparent 70%),
+      radial-gradient(60% 55% at 85% 20%, rgb(58 87 214 / 0.42), transparent 70%),
+      radial-gradient(50% 50% at 50% 60%, rgb(106 44 112 / 0.5), transparent 75%),
+      linear-gradient(160deg, #10131f, #07080c);
+  }
+
+  /* ---------- notch ---------- */
+  .nt {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 196px;
+    height: 34px;
+    translate: -50% 0;
+    border-radius: 0 0 16px 16px;
+    background: color-mix(in srgb, var(--tint) 78%, #000);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.8);
+    overflow: hidden;
+    z-index: 1;
+    cursor: pointer;
+    outline: none;
+    transition:
+      width 0.52s var(--spring),
+      height 0.52s var(--spring),
+      border-radius 0.4s var(--spring-soft);
+  }
+  .nt:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 10px 30px -12px rgb(0 0 0 / 0.8);
+  }
+  .nt.is-open {
+    width: min(78%, 344px);
+    height: 196px;
+    border-radius: 0 0 28px 28px;
+    cursor: default;
+  }
+
+  .nt-compact,
+  .nt-full {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    translate: -50% 0;
+    transition:
+      opacity 0.22s ease,
+      filter 0.3s ease,
+      transform 0.45s var(--spring-soft);
+  }
+  .nt-compact {
+    width: 196px;
+    height: 34px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px 0 9px;
+  }
+  .nt-full {
+    width: 344px;
+    max-width: 100%;
+    padding: 16px 18px 14px;
+    display: grid;
+    gap: 11px;
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.92);
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+  .nt.is-open .nt-compact {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(1.15);
+  }
+  .nt.is-open .nt-full {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0.06s;
+  }
+
+  .nt-art,
+  .nt-cover {
+    border-radius: 6px;
+    background: linear-gradient(140deg, #f7b267, #f25c54 50%, #6a2c70);
+  }
+  .nt-art {
+    width: 20px;
+    height: 20px;
+  }
+  .nt-ctitle {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nt-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .nt-cover {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px -8px rgb(242 92 84 / 0.6);
+  }
+  .nt-meta {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+  }
+  .nt-meta b {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nt-meta small {
+    font-size: 12.5px;
+    color: rgb(255 255 255 / 0.62);
+  }
+  .nt-meta .nt-app {
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 14px;
+  }
+  .bars i {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--hi);
+    transform-origin: 50% 50%;
+    animation: bar 0.9s ease-in-out infinite alternate;
+  }
+  .bars i:nth-child(2) { animation-duration: 0.62s; animation-delay: -0.2s; }
+  .bars i:nth-child(3) { animation-duration: 0.78s; animation-delay: -0.5s; }
+  .bars i:nth-child(4) { animation-duration: 0.55s; animation-delay: -0.1s; }
+  .bars i:nth-child(5) { animation-duration: 0.7s; animation-delay: -0.35s; }
+  .bars-lg {
+    height: 20px;
+    gap: 3px;
+    align-self: start;
+    margin-top: 4px;
+  }
+  @keyframes bar {
+    from { transform: scaleY(0.22); }
+    to { transform: scaleY(1); }
+  }
+
+  .nt-prog {
+    display: grid;
+    grid-template-columns: 34px 1fr 38px;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    color: rgb(255 255 255 / 0.5);
+  }
+  .nt-prog span:last-child {
+    text-align: right;
+  }
+  .nt-track,
+  .nt-vtrack {
+    height: 4px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.16);
+    overflow: hidden;
+  }
+  .nt-track i,
+  .nt-vtrack i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #fff;
+    transform-origin: 0 50%;
+  }
+  .nt-track i {
+    transition: transform 1s linear;
+  }
+  .nt-vtrack i {
+    transform: scaleX(0.7);
+    background: var(--hi);
+  }
+
+  .nt-ctl {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .nt-b {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      transform 0.3s var(--spring);
+  }
+  .nt-b:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .nt-b:active {
+    transform: scale(0.88);
+  }
+  .nt-b :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .nt-b-dim {
+    color: rgb(255 255 255 / 0.45);
+  }
+  .nt-b-on {
+    color: var(--hi);
+  }
+  .nt-play {
+    width: 40px;
+    height: 40px;
+  }
+  .nt-play :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+  .nt-play span {
+    display: grid;
+  }
+  .ic-play {
+    display: none !important;
+  }
+  .is-paused .ic-play {
+    display: grid !important;
+  }
+  .is-paused .ic-pause {
+    display: none !important;
+  }
+  .is-paused .bars i,
+  .is-away .bars i,
+  .is-away .mx-live {
+    animation-play-state: paused;
+  }
+  .is-paused .bars i {
+    transform: scaleY(0.22);
+    animation: none;
+  }
+
+  .nt-vol {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .nt-vol :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ---------- device notice ---------- */
+  .notice {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px;
+    width: 236px;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 0 0 20px 20px;
+    background: color-mix(in srgb, var(--tint) 78%, #000);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.8);
+    clip-path: inset(0 0 100% 0 round 0 0 20px 20px);
+    opacity: 0;
+    transition:
+      clip-path 0.5s var(--spring-soft),
+      opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .notice.is-on {
+    clip-path: inset(0 0 0 0 round 0 0 20px 20px);
+    opacity: 1;
+  }
+  .notice-ic {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--c-green);
+    background: rgb(50 215 75 / 0.14);
+  }
+  .notice-ic :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
+  .notice b {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .notice small {
+    font-size: 11.5px;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  /* ---------- side indicator ---------- */
+  .sd {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 100% -50%;
+    width: 46px;
+    height: 196px;
+    display: flex;
+    justify-content: flex-end;
+    border-radius: 22px 0 0 22px;
+    background: color-mix(in srgb, var(--tint) 78%, #000);
+    box-shadow: -10px 0 30px -14px rgb(0 0 0 / 0.8);
+    overflow: hidden;
+    transition:
+      translate 0.55s var(--spring),
+      width 0.55s var(--spring),
+      height 0.55s var(--spring);
+  }
+  .sd.is-out {
+    translate: 0 -50%;
+  }
+  .sd.is-mixer {
+    width: min(74%, 330px);
+    height: min(86%, 262px);
+  }
+
+  .sd-col {
+    flex: 0 0 46px;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: center;
+    gap: 9px;
+    padding: 9px 0 12px;
+  }
+  .sd-btn {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: rgb(255 255 255 / 0.75);
+    background: rgb(255 255 255 / 0.08);
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      transform 0.3s var(--spring);
+  }
+  .sd-btn:hover {
+    background: rgb(255 255 255 / 0.16);
+    color: #fff;
+  }
+  .sd-btn:active {
+    transform: scale(0.88);
+  }
+  .sd-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .sd-btn :global(svg) {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.45s var(--spring);
+  }
+  .is-mixer .sd-btn :global(svg) {
+    transform: rotate(180deg);
+  }
+  .sd-track {
+    position: relative;
+    width: 6px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.16);
+    overflow: hidden;
+  }
+  .sd-track i {
+    position: absolute;
+    inset: auto 0 0;
+    height: 62%;
+    border-radius: inherit;
+    background: var(--hi);
+  }
+  .sd-ic {
+    display: grid;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .sd-ic :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
+  .sd-pct {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: rgb(255 255 255 / 0.65);
+  }
+
+  .sd-mixer {
+    flex: 0 0 284px;
+    order: -1;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 14px 4px 14px 16px;
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateX(16px);
+    transition:
+      opacity 0.2s ease,
+      filter 0.25s ease,
+      transform 0.5s var(--spring-soft);
+  }
+  .is-mixer .sd-mixer {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition-delay: 0.08s;
+  }
+  .mx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .mx-head b {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.8);
+    background: rgb(255 255 255 / 0.09);
+  }
+  .mx-chip :global(svg) {
+    width: 12px;
+    height: 12px;
+  }
+  .mx-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 26px;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+  }
+  .mx-ic {
+    width: 28px;
+    height: 28px;
+    display: grid;
+  }
+  .mx-ic :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .mx-mid {
+    display: grid;
+    gap: 6px;
+  }
+  .mx-name {
+    font-size: 12px;
+    color: rgb(255 255 255 / 0.82);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mx-track {
+    position: relative;
+    height: 4px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.14);
+    overflow: hidden;
+  }
+  .mx-fill,
+  .mx-live {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+  }
+  .mx-fill {
+    width: var(--vol);
+    background: rgb(255 255 255 / 0.4);
+  }
+  .mx-live {
+    width: var(--vol);
+    background: var(--hi);
+    transform-origin: 0 50%;
+    animation: live var(--spd) ease-in-out infinite alternate;
+  }
+  @keyframes live {
+    0% { transform: scaleX(calc(var(--lvl) * 0.35)); }
+    45% { transform: scaleX(calc(var(--lvl) * 0.95)); }
+    100% { transform: scaleX(calc(var(--lvl) * 0.6)); }
+  }
+  .mx-pct {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  /* ---------- copy ---------- */
+  .b-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+  .b-list li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+  }
+  .b-ic {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #ffc76b;
+    background: rgb(255 159 10 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(255 159 10 / 0.2);
+  }
+  .b-ic :global(svg) {
+    width: 19px;
+    height: 19px;
+  }
+  .b-list b {
+    display: block;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 3px;
+  }
+  .b-list li > span:last-child > span {
+    color: var(--text-2);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .b-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .b-fine {
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 981px) {
+    .beta {
+      align-items: start;
+    }
+    .b-stage {
+      position: sticky;
+      top: 104px;
+    }
+  }
+  @media (max-width: 980px) {
+    .beta {
+      grid-template-columns: 1fr;
+    }
+    .b-stage {
+      max-width: 720px;
+      width: 100%;
+      justify-self: center;
+    }
+  }
+  @media (max-width: 520px) {
+    .b-stage {
+      aspect-ratio: 4 / 5;
+    }
+    .nt.is-open {
+      width: calc(100% - 64px);
+    }
+    .sd {
+      top: 70%;
+    }
+    .sd.is-mixer {
+      width: calc(100% - 12px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b-stage *,
+    .b-stage *::before,
+    .b-stage *::after {
+      transition-duration: 0.01ms !important;
+      animation: none !important;
+    }
+  }
+</style>

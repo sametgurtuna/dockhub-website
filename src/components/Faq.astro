@@ -60,12 +60,20 @@ const faqs = [
     a: 'DockHub checks GitHub for a new release once a day. From Settings › About it downloads the installer, verifies its checksum and upgrades in place, keeping your settings.',
   },
   {
+    q: 'How do I try the 1.1 beta?',
+    a: 'Download the beta installer from the Beta section above or from GitHub Releases and run it over your current version; your settings are kept and shared with the stable version. The in-app updater does not offer betas, but once you are on one it moves you to the final 1.1 when it ships. The media notch and the volume indicator are off by default: turn them on in Settings › Appearance. The beta is for Windows; the Mac build in it is the same as 1.0.2.',
+  },
+  {
+    q: 'What is the media notch?',
+    a: 'A small pill at the top center of the main display that shows the song playing in any player that reports to Windows media controls, such as Spotify, browsers, Media Player or VLC. Point at it for the title, click it for the cover, a progress bar you can drag, previous / play / next, shuffle, repeat and the app volume. Its level bars follow the real sound, its colors come from the album cover, and it hides in full screen apps. It also shows a short notice when you plug in or connect a device.',
+  },
+  {
     q: 'Where are my settings stored?',
     a: 'In %AppData%\\DockHub\\config.json, with notes, reminders and counters in the data subfolder. Files are written atomically, and DockHub keeps a backup from each of the last 7 days and loads the newest one by itself if the settings file is ever damaged. Settings › Backup and troubleshooting exports everything to a .zip you can import on another PC.',
   },
   {
     q: 'Do the network, volume and battery icons work?',
-    a: 'Yes. Windows 11 keeps its real icons inside Explorer, so since v0.7 DockHub draws its own. Scroll the volume icon to change the volume, middle-click to mute, right-click to switch the output device. The battery icon shows the charge and time left. Clicking them opens Windows\' Quick Settings, as does Win + A. Since v0.8 the tray also shows your keyboard language (click or scroll to switch), a microphone icon you can click to mute, and the number of waiting notifications next to the clock, with a moon while Do Not Disturb is on.',
+    a: 'Yes. Windows 11 keeps its real icons inside Explorer, so since v0.7 DockHub draws its own. Scroll the volume icon to change the volume, middle-click to mute, right-click to switch the output device. The battery icon shows the charge and time left. Clicking them opens Windows\' Quick Settings, as does Win + A, and the clock opens the notification center. Since v0.8 the tray also shows your keyboard language (click or scroll to switch), a microphone icon you can click to mute, and the number of waiting notifications next to the clock, with a moon while Do Not Disturb is on.',
   },
   {
     q: 'Does it support multi-monitor setups?',

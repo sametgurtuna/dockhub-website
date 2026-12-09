@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Modes from '../components/Modes.astro';
+import Beta from '../components/Beta.astro';
 import WhatsNew from '../components/WhatsNew.astro';
 import Widgets from '../components/Widgets.astro';
 import Shots from '../components/Shots.astro';
@@ -14,12 +15,13 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Base
-  title="DockHub 1.0 · Modern Glassy Dock for Windows & macOS"
-  description="A modern, glassy, widget-powered dock for Windows 10/11 and macOS 15+ Sequoia. Features 30+ live widgets, Web Widgets SDK 1.0, and zero admin rights required. Free and open source."
+  title="DockHub · Modern Glassy Dock for Windows & macOS"
+  description="A modern, glassy, widget-powered dock for Windows 10/11 and macOS 15+ Sequoia. Features 30+ live widgets, Web Widgets SDK 1.0, a media notch in the 1.1 beta, and zero admin rights required. Free and open source."
 >
   <Nav />
   <main id="content">
     <Hero />
+    <Beta />
     <WhatsNew />
     <Modes />
     <Widgets />

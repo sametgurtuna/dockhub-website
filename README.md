@@ -28,9 +28,9 @@ The static site is written to `dist/`. Every push to `main` builds and deploys i
 | Path | Purpose |
 |---|---|
 | `src/pages/index.astro` | Page composition |
-| `src/components/` | Sections (Hero, Modes, Widgets, Bento, Safety, Faq, Cta, Footer), the demo stage (`Desktop.astro`), the Bloom wallpaper and the wordmark |
+| `src/components/` | Sections (Hero, Beta, WhatsNew, Modes, Widgets, Shots, Bento, Safety, Faq, Cta, Footer), the demo stage (`Desktop.astro`), the Bloom wallpaper and the wordmark |
 | `src/scripts/` | Demo engine (`demo.ts`), widget renderers (`widgets.ts`), simulated data (`sim.ts`), mini stages and the widget gallery |
 | `src/styles/` | Page tokens (`global.css`) and the Windows 11 demo world (`demo.css`) |
-| `src/lib/site.ts` | Download and repository links |
+| `src/lib/site.ts` | Stable and beta version numbers, download and repository links |
 
 Weather, system values and media tracks in the demo are sample data; the clock is real.

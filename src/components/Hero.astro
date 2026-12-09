@@ -10,9 +10,9 @@ import { widgets } from '../scripts/widgets';
 
   <div class="wrap hero-head">
     <div class="hero-main">
-      <a class="hero-milestone" href="#new">
-        <span class="hm-badge">v1.0 Milestone</span>
-        <span>Native macOS 15 Sequoia support is here</span>
+      <a class="hero-milestone" href="#beta">
+        <span class="hm-badge">v1.1 beta</span>
+        <span>Media notch and per-app volume mixer, now in beta</span>
         <span class="hm-arrow" set:html={icons.arrowRight} />
       </a>
       <h1 class="hero-title">
@@ -113,6 +113,7 @@ import { widgets } from '../scripts/widgets';
     color: var(--text);
   }
   .hm-badge {
+    white-space: nowrap;
     padding: 3px 9px;
     border-radius: 99px;
     font-size: 0.75rem;
