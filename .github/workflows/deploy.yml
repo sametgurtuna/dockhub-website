@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The changelog page is built from DockHub's GitHub releases: rebuild when a release is published (DockHub's
+  # website workflow sends this) and once a day in case that message did not come.
+  repository_dispatch:
+    types: [dockhub-release]
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
@@ -25,6 +31,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Read-only use: a higher rate limit for the release list the changelog is built from.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
