@@ -1,5 +1,5 @@
 const repo = 'https://github.com/sametgurtuna/DockHub';
-const stable = '1.1.1';
+const stable = '1.2.0';
 
 export const site = {
   name: 'DockHub',
