@@ -44,8 +44,12 @@ const faqs = [
     a: 'A Spotlight-style search box that opens with Win + Alt + Space (or the search button, if you choose so in Settings › Taskbar). It finds apps, open windows, DockHub and Windows settings, recent files and dock commands, does quick math like 200*15%, and searches the web for anything else.',
   },
   {
-    q: 'Can a profile switch by itself?',
-    a: 'Yes. A profile can switch in when a given number of displays is connected, while an app runs (for example steam or cs2), or during set hours, weekdays only if you like. When the app closes or the hours end, DockHub goes back to the profile you had.',
+    q: 'Can DockHub do things on its own?',
+    a: 'Yes. Since 1.3, Settings › Automations has rules like "when Steam opens, switch to the Gaming profile and the best performance power mode", or "when my headphones connect, set the volume to 40%". A rule starts when an app opens or closes, at a set time or during set hours, when a device or Wi-Fi network comes or goes, on the battery or the charger, with a number of displays, during focus or with a shortcut, and it can put everything back when that ends. Your profile rules from 1.2 became automations by themselves.',
+  },
+  {
+    q: 'Can I add my own commands to the quick launcher?',
+    a: 'Yes, with launcher plugins (Windows, since 1.3). GitHub, Color picker, Translate and Developer tools come with DockHub; type gh, color, tl or dev and a space to use one. More install from the store in Settings › Launcher plugins. A plugin is a manifest.json and one JavaScript file, and it can reach only the hosts it lists. The plugin guide is in the repository under docs/plugin-sdk.md.',
   },
   {
     q: 'I removed something by mistake. Can I get it back?',
